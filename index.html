@@ -60,7 +60,21 @@
       }
       .topbar .brand { font-family: var(--display); font-size: 14px; letter-spacing: 0.34em; color: var(--mist); white-space: nowrap; }
       .topbar .brand em { font-style: normal; color: var(--accent); }
-      .topbar nav { display: flex; gap: clamp(14px, 3vw, 34px); }
+      .topbar nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 34px); }
+      .lang-switch {
+        display: inline-flex; align-items: center; gap: 5px; flex: none;
+        margin-left: 4px; padding-left: clamp(12px, 2vw, 20px);
+        border-left: 1px solid var(--line);
+      }
+      .lang-btn {
+        background: none; border: 0; cursor: pointer;
+        font: inherit; letter-spacing: 0.14em; color: var(--mist-faint);
+        white-space: nowrap;
+        padding: 8px 3px; transition: color 0.25s ease;
+      }
+      .lang-btn:hover, .lang-btn:focus-visible { color: var(--mist); }
+      .lang-btn.is-active { color: var(--accent); }
+      .lang-sep { color: var(--mist-faint); opacity: 0.55; letter-spacing: 0; }
       .topbar nav a {
         text-decoration: none; color: var(--mist-dim); padding: 8px 2px;
         transition: color 0.25s ease;
@@ -387,6 +401,59 @@
         text-transform: lowercase;
       }
 
+      /* ---------- English mode typography ---------- */
+      body.lang-en .topbar nav a { letter-spacing: 0.12em; }
+      body.lang-en .hero-kicker .cn { letter-spacing: 0.42em; }
+      body.lang-en .hero-cn .sub {
+        letter-spacing: 0.22em; text-transform: uppercase; font-size: 12.5px;
+      }
+      body.lang-en .slogan .cn {
+        font-family: var(--italic); font-style: italic; letter-spacing: 0.04em;
+      }
+      body.lang-en .signature {
+        font-family: var(--italic); font-style: italic;
+        letter-spacing: 0.04em; font-size: clamp(17px, 2.2vw, 21px);
+      }
+      body.lang-en .hero-meta span { letter-spacing: 0.06em; }
+      body.lang-en .sec-head h2,
+      body.lang-en .creed h3,
+      body.lang-en .join h3 {
+        font-family: var(--display); font-weight: 400; letter-spacing: 0.08em;
+      }
+      body.lang-en .sec-head .en,
+      body.lang-en .creed .en,
+      body.lang-en .join .en { letter-spacing: 0.3em; }
+      body.lang-en .lede {
+        font-family: var(--italic); font-style: italic;
+        letter-spacing: 0.02em; max-width: 24em;
+      }
+      body.lang-en .facts dt { letter-spacing: 0.18em; text-transform: uppercase; }
+      body.lang-en .facts dd {
+        font-family: var(--sans-cn); letter-spacing: 0.04em; font-size: 16px;
+      }
+      body.lang-en .channel .plat .cn {
+        font-family: var(--display); font-weight: 400; letter-spacing: 0.1em;
+      }
+      body.lang-en .channel .state { letter-spacing: 0.12em; }
+      body.lang-en .join .contact .label {
+        letter-spacing: 0.18em; text-transform: uppercase;
+      }
+      body.lang-en .join .contact .value {
+        font-family: var(--sans-cn); letter-spacing: 0.04em;
+      }
+      body.lang-en .join .contact .copy-btn { letter-spacing: 0.1em; }
+      body.lang-en .signup .pending {
+        font-family: var(--sans-cn); letter-spacing: 0.02em;
+      }
+      body.lang-en .signup .remark .fmt {
+        font-family: var(--sans-cn); letter-spacing: 0.04em; font-size: 16px;
+      }
+      @media (max-width: 560px) {
+        .topbar nav a:nth-child(3) { display: none; }
+        .topbar .brand { font-size: 12px; letter-spacing: 0.24em; }
+        .lang-switch { padding-left: 12px; margin-left: 0; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
       }
@@ -402,10 +469,15 @@
     <header class="topbar">
       <div class="brand">PHANTOM <em>STEP</em></div>
       <nav aria-label="页面导航">
-        <a href="#about">战队</a>
-        <a href="#video">视频</a>
-        <a href="#join">约战 · 招人</a>
-        <a href="#signup">队内赛报名</a>
+        <a href="#about" data-i18n="navAbout">战队</a>
+        <a href="#video" data-i18n="navVideo">视频</a>
+        <a href="#join" data-i18n="navJoin">约战 · 招人</a>
+        <a href="#signup" data-i18n="navSignup">队内赛报名</a>
+        <span class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn is-active" data-lang-btn="zh" aria-pressed="true">中文</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </span>
       </nav>
     </header>
 
@@ -427,7 +499,7 @@
           height="608"
           alt="风移影动Ⅶ队徽：金色 P，弧线化作银色残影"
         />
-        <p class="hero-kicker"><span class="cn">幽灵模式战队</span><span class="en-part">Ghost Mode Squad</span></p>
+        <p class="hero-kicker"><span class="cn" data-i18n="heroKickerCn">幽灵模式战队</span><span class="en-part" data-i18n="heroKickerEn">Ghost Mode Squad</span></p>
 
         <h1>
           <span class="line">Phantom</span>
@@ -436,20 +508,20 @@
 
         <div class="hero-cn">
           <span class="name">风移影动<span class="numeral">Ⅶ</span></span>
-          <span class="sub">CF 穿越火线 · 只打幽灵</span>
+          <span class="sub" data-i18n="heroSub">CF 穿越火线 · 只打幽灵</span>
         </div>
 
         <div class="slogan">
           <span class="en">Wind. <b>Shadow.</b> Shift.</span>
-          <span class="cn">风起，影动，人至。</span>
+          <span class="cn" data-i18n="sloganCn">风起，影动，人至。</span>
         </div>
 
-        <p class="signature">幽灵之后再无身法，耳机之内皆是乾坤。</p>
+        <p class="signature" data-i18n="signature">幽灵之后再无身法，耳机之内皆是乾坤。</p>
 
         <div class="hero-meta">
-          <span><b>70</b>人战队</span>
-          <span><b>1</b>个模式 · 幽灵</span>
-          <span><b>0</b>吹嘘 · 只收真喜欢幽灵的人</span>
+          <span data-i18n="meta1"><b>70</b>人战队</span>
+          <span data-i18n="meta2"><b>1</b>个模式 · 幽灵</span>
+          <span data-i18n="meta3"><b>0</b>吹嘘 · 只收真喜欢幽灵的人</span>
         </div>
       </div>
 
@@ -461,23 +533,23 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <span class="no">01</span>
-          <h2>战队</h2>
-          <span class="en">The Squad</span>
+          <h2 data-i18n="aboutH2">战队</h2>
+          <span class="en" data-i18n="aboutEn">The Squad</span>
         </div>
 
         <div class="about-grid">
           <div class="reveal">
-            <p class="lede">
+            <p class="lede" data-i18n="lede">
               你听得见风，<span class="dim">听得见呼吸，</span><br />
               却永远看不见<span class="gold">影子</span>从哪来。
             </p>
             <div class="about-body" style="margin-top: 38px;">
-              <p>
+              <p data-i18n="aboutP1">
                 <strong>风移影动Ⅶ</strong>是一支只玩幽灵模式的战队。保卫者靠听声辨位找人，
                 幽灵靠鬼跳身法贴近——这个模式拼的不是枪法，是<strong>身法、耐心和听觉</strong>。
                 我们喜欢的，正是这种看不见的对局。
               </p>
-              <p>
+              <p data-i18n="aboutP2">
                 战队 <strong>70 人</strong>，不扩招、不吹嘘，只收真喜欢幽灵模式的人。
                 人不在多，气味相投就好；慢慢打，良性发展。
               </p>
@@ -486,23 +558,23 @@
 
           <dl class="facts reveal">
             <div>
-              <dt>中文名</dt>
+              <dt data-i18n="factNameLabel">中文名</dt>
               <dd>风移影动Ⅶ</dd>
             </div>
             <div>
-              <dt>英文名</dt>
+              <dt data-i18n="factEnLabel">英文名</dt>
               <dd><span class="en">PHANTOM STEP</span></dd>
             </div>
             <div>
-              <dt>模式</dt>
-              <dd>幽灵模式</dd>
+              <dt data-i18n="factModeLabel">模式</dt>
+              <dd data-i18n="factModeVal">幽灵模式</dd>
             </div>
             <div>
-              <dt>规模</dt>
-              <dd>70 人 · 不扩招</dd>
+              <dt data-i18n="factSizeLabel">规模</dt>
+              <dd data-i18n="factSizeVal">70 人 · 不扩招</dd>
             </div>
             <div>
-              <dt>域名</dt>
+              <dt data-i18n="factDomainLabel">域名</dt>
               <dd><span class="en">phantomstep.com</span></dd>
             </div>
           </dl>
@@ -515,34 +587,34 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <span class="no">02</span>
-          <h2>打法</h2>
-          <span class="en">How We Move</span>
+          <h2 data-i18n="creedH2">打法</h2>
+          <span class="en" data-i18n="creedEn">How We Move</span>
         </div>
 
         <div class="creed">
           <article class="reveal">
             <div class="idx">— 01</div>
-            <h3>鬼跳身法</h3>
-            <div class="en">Bunny Hop</div>
-            <p>
+            <h3 data-i18n="c1h">鬼跳身法</h3>
+            <div class="en" data-i18n="c1en">Bunny Hop</div>
+            <p data-i18n="c1p">
               幽灵的命在脚下。连跳不停、落点无声，影子一闪，人已经到了身后。
               身法练到呼吸都听不见，才算入门。
             </p>
           </article>
           <article class="reveal">
             <div class="idx">— 02</div>
-            <h3>听声辨位</h3>
-            <div class="en">Listen First</div>
-            <p>
+            <h3 data-i18n="c2h">听声辨位</h3>
+            <div class="en" data-i18n="c2en">Listen First</div>
+            <p data-i18n="c2p">
               呼吸声、脚步声、切枪声——耳朵比眼睛先到。
               不管是当幽灵还是守点，先听，再动。
             </p>
           </article>
           <article class="reveal">
             <div class="idx">— 03</div>
-            <h3>影过无声</h3>
-            <div class="en">Leave No Trace</div>
-            <p>
+            <h3 data-i18n="c3h">影过无声</h3>
+            <div class="en" data-i18n="c3en">Leave No Trace</div>
+            <p data-i18n="c3p">
               不抢人头，不刷数据。残局里沉得住气，队友报点听得进去。
               赢得安静，输得体面。
             </p>
@@ -556,35 +628,35 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <span class="no">03</span>
-          <h2>视频</h2>
-          <span class="en">Watch</span>
+          <h2 data-i18n="videoH2">视频</h2>
+          <span class="en" data-i18n="videoEn">Watch</span>
         </div>
 
         <div class="video-grid">
           <div class="channel reveal" data-mark="抖">
             <div>
               <div class="plat">
-                <span class="cn">抖音</span>
-                <span class="en">Douyin · Main Channel</span>
+                <span class="cn" data-i18n="douyinName">抖音</span>
+                <span class="en" data-i18n="douyinEn">Douyin · Main Channel</span>
               </div>
-              <p style="margin-top: 18px;">
+              <p style="margin-top: 18px;" data-i18n="douyinP">
                 主号。鬼跳集锦、残局处理、战队约战实录，更新都在这里。
               </p>
             </div>
-            <span class="state">账号链接即将公布</span>
+            <span class="state" data-i18n="douyinState">账号链接即将公布</span>
           </div>
 
           <div class="channel reveal" data-mark="B">
             <div>
               <div class="plat">
-                <span class="cn">哔哩哔哩</span>
-                <span class="en">Bilibili · Mirror</span>
+                <span class="cn" data-i18n="biliName">哔哩哔哩</span>
+                <span class="en" data-i18n="biliEn">Bilibili · Mirror</span>
               </div>
-              <p style="margin-top: 18px;">
+              <p style="margin-top: 18px;" data-i18n="biliP">
                 官方主页「风移影动-幽灵」，同步更新。长一点的对局复盘和身法教学，放在 B 站看更舒服。
               </p>
             </div>
-            <a class="state" href="https://space.bilibili.com/690018994" target="_blank" rel="noopener noreferrer">风移影动-幽灵 · 前往主页 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="state" data-i18n="biliLink" href="https://space.bilibili.com/690018994" target="_blank" rel="noopener noreferrer">风移影动-幽灵 · 前往主页 <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -595,41 +667,41 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <span class="no">04</span>
-          <h2>约战 · 招人</h2>
-          <span class="en">Challenge &amp; Join</span>
+          <h2 data-i18n="joinH2">约战 · 招人</h2>
+          <span class="en" data-i18n="joinSecEn">Challenge &amp; Join</span>
         </div>
 
         <div class="join-grid">
           <div class="reveal">
-            <h3>约战</h3>
-            <div class="en">Challenge Us</div>
-            <p>
+            <h3 data-i18n="chalH">约战</h3>
+            <div class="en" data-i18n="chalSub">Challenge Us</div>
+            <p data-i18n="chalP">
               欢迎同样喜欢幽灵模式的战队来约。打法干净、输赢都认，
               打完还能复盘聊两句的，最对味。
             </p>
             <div class="contact">
-              <span class="label">约战联系</span>
-              <span class="value">微信：1275097855</span>
-              <button type="button" class="copy-btn" data-copy="1275097855" aria-label="复制微信号 1275097855">复制微信号</button>
+              <span class="label" data-i18n="chalLabel">约战联系</span>
+              <span class="value" data-i18n="contactValue">微信：1275097855</span>
+              <button type="button" class="copy-btn" data-copy="1275097855" data-i18n="copyBtn" aria-label="复制微信号 1275097855">复制微信号</button>
             </div>
           </div>
 
           <div class="reveal">
-            <h3>招人</h3>
-            <div class="en">Join The Squad</div>
-            <p>
+            <h3 data-i18n="joinH">招人</h3>
+            <div class="en" data-i18n="joinSub">Join The Squad</div>
+            <p data-i18n="joinP">
               我们<strong>不扩招</strong>。70 人的盘子就这么大，
               只在遇到真喜欢幽灵模式的人时，才会多一张椅子。
             </p>
             <ul>
-              <li><strong>真喜欢幽灵模式</strong>——不是顺手玩玩，是愿意练身法、练听声</li>
-              <li><strong>脾气稳</strong>——残局不甩锅，输了不挂机</li>
-              <li><strong>常在线</strong>——能跟上队内节奏，不做幽灵人口</li>
+              <li data-i18n="li1"><strong>真喜欢幽灵模式</strong>——不是顺手玩玩，是愿意练身法、练听声</li>
+              <li data-i18n="li2"><strong>脾气稳</strong>——残局不甩锅，输了不挂机</li>
+              <li data-i18n="li3"><strong>常在线</strong>——能跟上队内节奏，不做幽灵人口</li>
             </ul>
             <div class="contact">
-              <span class="label">入队联系</span>
-              <span class="value">微信：1275097855</span>
-              <button type="button" class="copy-btn" data-copy="1275097855" aria-label="复制微信号 1275097855">复制微信号</button>
+              <span class="label" data-i18n="joinLabel">入队联系</span>
+              <span class="value" data-i18n="contactValue">微信：1275097855</span>
+              <button type="button" class="copy-btn" data-copy="1275097855" data-i18n="copyBtn" aria-label="复制微信号 1275097855">复制微信号</button>
             </div>
           </div>
         </div>
@@ -641,40 +713,40 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <span class="no">05</span>
-          <h2>队内赛报名</h2>
-          <span class="en">Internal Match Sign-Up</span>
+          <h2 data-i18n="signupH2">队内赛报名</h2>
+          <span class="en" data-i18n="signupEn">Internal Match Sign-Up</span>
         </div>
 
         <div class="join-grid">
           <div class="reveal">
-            <h3>报名说明</h3>
-            <div class="en">Members Only</div>
-            <p>
+            <h3 data-i18n="signH">报名说明</h3>
+            <div class="en" data-i18n="signSub">Members Only</div>
+            <p data-i18n="signP1">
               队内比赛、训练活动都在报名系统完成——查看活动时间与人数、在线报名、名单与分组结果实时可见。
             </p>
-            <p>
+            <p data-i18n="signP2">
               报名<strong>仅限风移影动Ⅶ队内成员</strong>。
               还不是队内成员的，先看上面「招人」那一栏——
               我们不扩招，只收真喜欢幽灵模式的人。
             </p>
-            <p class="pending">报名系统筹备中，队内赛报名暂通过微信联系队长。</p>
+            <p class="pending" data-i18n="pending">报名系统筹备中，队内赛报名暂通过微信联系队长。</p>
             <div class="contact">
-              <span class="label">备用微信</span>
-              <span class="value">微信：1275097855</span>
-              <button type="button" class="copy-btn" data-copy="1275097855" aria-label="复制微信号 1275097855">复制微信号</button>
+              <span class="label" data-i18n="backupLabel">备用微信</span>
+              <span class="value" data-i18n="contactValue">微信：1275097855</span>
+              <button type="button" class="copy-btn" data-copy="1275097855" data-i18n="copyBtn" aria-label="复制微信号 1275097855">复制微信号</button>
             </div>
           </div>
 
           <div class="reveal">
-            <h3>报名信息</h3>
-            <div class="en">What To Fill In</div>
-            <p>在报名系统里填好这三样，方便统计名单和分组：</p>
+            <h3 data-i18n="infoH">报名信息</h3>
+            <div class="en" data-i18n="infoSub">What To Fill In</div>
+            <p data-i18n="infoP">在报名系统里填好这三样，方便统计名单和分组：</p>
             <ul>
-              <li><strong>游戏 ID</strong>——游戏里的名字，方便对名单</li>
-              <li><strong>擅长位置</strong>——潜伏、保卫，还是都行</li>
-              <li><strong>自评水平</strong>——如实填，分组才均衡</li>
+              <li data-i18n="sli1"><strong>游戏 ID</strong>——游戏里的名字，方便对名单</li>
+              <li data-i18n="sli2"><strong>擅长位置</strong>——潜伏、保卫，还是都行</li>
+              <li data-i18n="sli3"><strong>自评水平</strong>——如实填，分组才均衡</li>
             </ul>
-            <div class="remark">
+            <div class="remark" data-i18n="remark">
               系统打不开时，加备用微信，备注格式：
               <span class="fmt">队内报名<b>＋</b>游戏ID</span>
             </div>
@@ -688,7 +760,7 @@
       <div class="wrap">
         <p class="mark">Phantom <em>Step</em></p>
         <p class="cn">风 移 影 动 <span class="numeral">Ⅶ</span></p>
-        <p class="slogan-line">Wind. Shadow. Shift. —— 风起，影动，人至。</p>
+        <p class="slogan-line" data-i18n="footerSlogan">Wind. Shadow. Shift. —— 风起，影动，人至。</p>
         <p class="domain">phantomstep.com</p>
       </div>
     </footer>
@@ -744,6 +816,132 @@
           });
         }
 
+        /* ---- language switch (中文 / EN) ---- */
+        var EN = {
+          navAbout: 'Squad',
+          navVideo: 'Watch',
+          navJoin: 'Challenge · Join',
+          navSignup: 'Sign-Up',
+          heroKickerCn: 'Ghost Mode Squad',
+          heroKickerEn: 'CrossFire',
+          heroSub: 'CrossFire · Ghost Mode Only',
+          sloganCn: 'Move like wind. Strike from shadow.',
+          signature: 'After Ghost Mode, no footwork remains. Inside the headset lies the whole arena.',
+          meta1: '<b>70</b>Members',
+          meta2: '<b>1</b>Mode · Ghost',
+          meta3: '<b>0</b>Hype · Only true Ghost Mode players',
+          aboutH2: 'The Squad',
+          aboutEn: '战队',
+          lede: 'You hear the wind, <span class="dim">you hear the breathing,</span><br />but you never see where the <span class="gold">shadow</span> comes from.',
+          aboutP1: '<strong>Phantom Step Ⅶ (风移影动Ⅶ)</strong> is a squad built for one mode only: Ghost Mode. Defenders hunt by sound; Ghosts close in on silent bunny-hop footwork. This mode is not about aim — it is about <strong>footwork, patience, and hearing</strong>. That invisible duel is exactly what we love.',
+          aboutP2: '<strong>70 members</strong>, no mass recruiting, no hype — only people who truly love Ghost Mode. Numbers don’t matter; chemistry does. We play it slow and grow it right.',
+          factNameLabel: 'Chinese Name',
+          factEnLabel: 'English Name',
+          factModeLabel: 'Mode',
+          factModeVal: 'Ghost Mode',
+          factSizeLabel: 'Roster',
+          factSizeVal: '70 members · No mass recruiting',
+          factDomainLabel: 'Domain',
+          creedH2: 'How We Move',
+          creedEn: '打法',
+          c1h: 'Silent Footwork',
+          c1en: '鬼跳身法',
+          c1p: 'A Ghost’s life is in his feet. Hop without pause, land without sound — a shadow flickers, and he is already behind you. Footwork so quiet you can’t hear it breathe: that’s the entry bar.',
+          c2h: 'Listen First',
+          c2en: '听声辨位',
+          c2p: 'Breathing, footsteps, weapon swaps — ears arrive before eyes. Ghost or defender, listen first, then move.',
+          c3h: 'Leave No Trace',
+          c3en: '影过无声',
+          c3p: 'No kill-chasing, no stat-padding. Stay calm in the clutch and listen to callouts. Win quietly. Lose with class.',
+          videoH2: 'Watch',
+          videoEn: '视频',
+          douyinName: 'Douyin',
+          douyinEn: '抖音 · Main Channel',
+          douyinP: 'Our main channel. Bunny-hop highlights, clutch rounds, and squad match footage — everything lands here first.',
+          douyinState: 'Account link coming soon',
+          biliName: 'Bilibili',
+          biliEn: '哔哩哔哩 · Mirror',
+          biliP: 'Our official page, “风移影动-幽灵”, mirrored here. Longer match reviews and footwork guides are easier to watch on Bilibili.',
+          biliLink: '风移影动-幽灵 · Visit page <span class="arrow" aria-hidden="true">↗</span>',
+          joinH2: 'Challenge · Join',
+          joinSecEn: '约战 · 招人',
+          chalH: 'Challenge Us',
+          chalSub: '约战',
+          chalP: 'Squads who love Ghost Mode are welcome to challenge us. Clean play, and win or lose we own it — a post-match breakdown chat makes it even better.',
+          chalLabel: 'Challenge',
+          contactValue: 'WeChat: 1275097855',
+          copyBtn: 'Copy WeChat ID',
+          joinH: 'Join The Squad',
+          joinSub: '招人',
+          joinP: 'We <strong>don’t mass-recruit</strong>. Seventy seats is the whole roster — we only add a chair when someone truly loves Ghost Mode.',
+          li1: '<strong>Truly loves Ghost Mode</strong> — not a casual fling; willing to drill footwork and sound-play',
+          li2: '<strong>Steady temperament</strong> — no blaming in the clutch, no rage-quitting',
+          li3: '<strong>Active online</strong> — keeps up with the squad’s rhythm, not a ghost on the roster',
+          joinLabel: 'Join Us',
+          signupH2: 'Internal Matches',
+          signupEn: '队内赛报名',
+          signH: 'How It Works',
+          signSub: '报名说明',
+          signP1: 'Internal matches and training sessions run through the sign-up system — view times and capacity, sign up online, and see rosters and team splits in real time.',
+          signP2: 'Sign-up is <strong>for Phantom Step Ⅶ members only</strong>. Not a member yet? See “Join The Squad” above — we don’t mass-recruit; we only take people who truly love Ghost Mode.',
+          pending: 'The sign-up system is in preparation. For now, contact the captain on WeChat to join internal matches.',
+          backupLabel: 'Backup WeChat',
+          infoH: 'What To Fill In',
+          infoSub: '报名信息',
+          infoP: 'Fill in these three in the system so rosters and splits stay accurate:',
+          sli1: '<strong>In-game ID</strong> — your in-game name, for matching the roster',
+          sli2: '<strong>Preferred side</strong> — Ghost, Defender, or either',
+          sli3: '<strong>Self-rated level</strong> — be honest; balanced splits depend on it',
+          remark: 'If the system won’t open, add the backup WeChat with this note format:<span class="fmt">Match Sign-Up<b>+</b>In-game ID</span>',
+          footerSlogan: 'Wind. Shadow. Shift. — Move like wind. Strike from shadow.'
+        };
+        var currentLang = 'zh';
+        var i18nEls = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+        var zhCache = i18nEls.map(function (el) { return el.innerHTML; });
+        var langBtns = document.querySelectorAll('[data-lang-btn]');
+        function applyLang(lang) {
+          currentLang = lang === 'en' ? 'en' : 'zh';
+          var en = currentLang === 'en';
+          document.documentElement.lang = en ? 'en' : 'zh-CN';
+          document.body.classList.toggle('lang-en', en);
+          i18nEls.forEach(function (el, i) {
+            var key = el.getAttribute('data-i18n');
+            el.innerHTML = en && EN[key] ? EN[key] : zhCache[i];
+          });
+          langBtns.forEach(function (btn) {
+            var active = btn.getAttribute('data-lang-btn') === currentLang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          document.title = en ? 'Phantom Step — Ghost Mode Squad' : 'Phantom Step · 风移影动Ⅶ';
+          var meta = document.querySelector('meta[name="description"]');
+          if (meta) {
+            meta.setAttribute('content', en
+              ? 'Phantom Step Ⅶ — a CrossFire Ghost Mode squad. Wind. Shadow. Shift.'
+              : '风移影动Ⅶ Phantom Step —— CF 穿越火线幽灵模式战队。Wind. Shadow. Shift. 风起，影动，人至。');
+          }
+          var nav = document.querySelector('.topbar nav');
+          if (nav) nav.setAttribute('aria-label', en ? 'Page navigation' : '页面导航');
+          var emblem = document.querySelector('.hero-emblem');
+          if (emblem) {
+            emblem.setAttribute('alt', en
+              ? 'Phantom Step Ⅶ emblem: a gold P dissolving into silver afterimages'
+              : '风移影动Ⅶ队徽：金色 P，弧线化作银色残影');
+          }
+          document.querySelectorAll('.copy-btn').forEach(function (btn) {
+            btn.setAttribute('aria-label', en ? 'Copy WeChat ID 1275097855' : '复制微信号 1275097855');
+          });
+          try { localStorage.setItem('phantom-step-lang', currentLang); } catch (e) {}
+        }
+        langBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyLang(btn.getAttribute('data-lang-btn'));
+          });
+        });
+        var savedLang = null;
+        try { savedLang = localStorage.getItem('phantom-step-lang'); } catch (e) {}
+        if (savedLang === 'en') applyLang('en');
+
         /* ---- copy WeChat ID ---- */
         function fallbackCopy(text) {
           var ta = document.createElement("textarea");
@@ -759,16 +957,17 @@
           return ok;
         }
         document.querySelectorAll(".copy-btn").forEach(function (btn) {
-          var original = btn.textContent;
           var timer = null;
           btn.addEventListener("click", function () {
             var text = btn.getAttribute("data-copy") || "";
             function done(ok) {
-              btn.textContent = ok ? "已复制" : "复制失败，请长按微信号";
+              btn.textContent = currentLang === "en"
+                ? (ok ? "Copied" : "Copy failed — long-press the ID")
+                : (ok ? "已复制" : "复制失败，请长按微信号");
               btn.classList.toggle("copied", ok);
               clearTimeout(timer);
               timer = setTimeout(function () {
-                btn.textContent = original;
+                btn.textContent = currentLang === "en" ? "Copy WeChat ID" : "复制微信号";
                 btn.classList.remove("copied");
               }, 2000);
             }
