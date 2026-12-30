@@ -208,6 +208,84 @@
       }
       @media (max-height: 640px) { .scroll-hint { display: none; } }
 
+      /* ---------- members marquee ---------- */
+      .members-band {
+        display: flex; align-items: stretch; overflow: hidden;
+        background: linear-gradient(180deg, #0d0f12, var(--ink-2));
+        border-top: 1px solid var(--line-soft);
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .members-label {
+        flex: none; z-index: 1;
+        display: flex; flex-direction: column; justify-content: center; gap: 2px;
+        padding: 18px clamp(18px, 3.5vw, 40px);
+        border-right: 1px solid var(--line-soft);
+        background: rgba(10, 12, 14, 0.55);
+      }
+      .members-label .cn {
+        font-family: var(--serif-cn); font-weight: 600;
+        font-size: 16px; letter-spacing: 0.38em; color: var(--mist);
+        white-space: nowrap; line-height: 1.4;
+      }
+      .members-label .en {
+        font-size: 10px; letter-spacing: 0.42em; color: var(--mist-faint);
+        text-transform: uppercase; white-space: nowrap; line-height: 1.4;
+      }
+      .members-viewport {
+        flex: 1; min-width: 0; overflow: hidden;
+        display: flex; align-items: center;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+      }
+      .members-track {
+        display: flex; width: max-content; will-change: transform;
+        animation: members-scroll 56s linear infinite;
+      }
+      .members-band:hover .members-track,
+      .members-band:focus-within .members-track { animation-play-state: paused; }
+      @keyframes members-scroll {
+        to { transform: translateX(-50%); }
+      }
+      .members-group {
+        display: flex; align-items: center; flex: none;
+        margin: 0; padding: 0; list-style: none;
+      }
+      .members-group li { display: flex; align-items: center; flex: none; }
+      .member-id {
+        font-family: var(--serif-cn);
+        font-size: clamp(16px, 2vw, 19px); letter-spacing: 0.16em;
+        white-space: nowrap; line-height: 1.4;
+        padding: 20px clamp(26px, 3.6vw, 42px);
+      }
+      .members-group li:nth-child(odd) .member-id { color: var(--accent); }
+      .members-group li:nth-child(even) .member-id { color: #c9ced4; }
+      .member-sep {
+        width: 5px; height: 5px; flex: none;
+        background: var(--accent); opacity: 0.65;
+        transform: rotate(45deg);
+      }
+      body.lang-en .members-label .cn {
+        font-family: var(--display); font-weight: 400;
+        font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase;
+      }
+      body.lang-en .members-label .en { letter-spacing: 0.34em; }
+      @media (max-width: 620px) {
+        .members-label { padding: 14px 16px; }
+        .members-label .cn { font-size: 13px; letter-spacing: 0.3em; }
+        .members-label .en { display: none; }
+        .member-id { font-size: 15px; padding: 16px 22px; }
+        .members-viewport {
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .members-track { animation: none; flex-wrap: wrap; width: auto; }
+        .members-group { flex-wrap: wrap; }
+        .members-group[aria-hidden="true"] { display: none; }
+        .members-viewport { -webkit-mask-image: none; mask-image: none; }
+      }
+
       /* ---------- sections ---------- */
       section { padding: clamp(72px, 11vw, 128px) 0; }
       section + section { border-top: 1px solid var(--line-soft); }
@@ -528,6 +606,28 @@
       <div class="scroll-hint" aria-hidden="true">Scroll</div>
     </div>
 
+    <!-- ================= MEMBERS MARQUEE ================= -->
+    <div class="members-band" role="region" aria-label="队内成员">
+      <div class="members-label">
+        <span class="cn" data-i18n="membersLabel">队内成员</span>
+        <span class="en" data-i18n="membersEn">Members</span>
+      </div>
+      <div class="members-viewport">
+        <div class="members-track">
+          <ul class="members-group">
+            <li><span class="member-id">再给我两分钟</span><span class="member-sep" aria-hidden="true"></span></li>
+            <li><span class="member-id">可惜没如果</span><span class="member-sep" aria-hidden="true"></span></li>
+            <li><span class="member-id">驴肉</span><span class="member-sep" aria-hidden="true"></span></li>
+            <li><span class="member-id">突击</span><span class="member-sep" aria-hidden="true"></span></li>
+            <li><span class="member-id">不眨眼</span><span class="member-sep" aria-hidden="true"></span></li>
+            <li><span class="member-id">stay</span><span class="member-sep" aria-hidden="true"></span></li>
+            <li><span class="member-id">uji</span><span class="member-sep" aria-hidden="true"></span></li>
+            <li><span class="member-id">洒脱</span><span class="member-sep" aria-hidden="true"></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
     <!-- ================= ABOUT ================= -->
     <section id="about">
       <div class="wrap">
@@ -767,6 +867,17 @@
 
     <script>
       (function () {
+        /* ---- members marquee: clone the ID group for a seamless loop ---- */
+        var membersTrack = document.querySelector(".members-track");
+        if (membersTrack && membersTrack.children.length) {
+          var membersSrc = membersTrack.children[0];
+          for (var c = 0; c < 3; c++) {
+            var membersClone = membersSrc.cloneNode(true);
+            membersClone.setAttribute("aria-hidden", "true");
+            membersTrack.appendChild(membersClone);
+          }
+        }
+
         /* ---- afterimage step trail ---- */
         var NS = "http://www.w3.org/2000/svg";
         var g = document.getElementById("steps");
@@ -830,6 +941,8 @@
           meta1: '<b>70</b>Members',
           meta2: '<b>1</b>Mode · Ghost',
           meta3: '<b>0</b>Hype · Only true Ghost Mode players',
+          membersLabel: 'Members',
+          membersEn: '队内成员',
           aboutH2: 'The Squad',
           aboutEn: '战队',
           lede: 'You hear the wind, <span class="dim">you hear the breathing,</span><br />but you never see where the <span class="gold">shadow</span> comes from.',
@@ -922,6 +1035,8 @@
           }
           var nav = document.querySelector('.topbar nav');
           if (nav) nav.setAttribute('aria-label', en ? 'Page navigation' : '页面导航');
+          var membersBand = document.querySelector('.members-band');
+          if (membersBand) membersBand.setAttribute('aria-label', en ? 'Squad members' : '队内成员');
           var emblem = document.querySelector('.hero-emblem');
           if (emblem) {
             emblem.setAttribute('alt', en
