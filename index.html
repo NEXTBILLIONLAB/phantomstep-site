@@ -352,6 +352,50 @@
       .creed p { margin: 18px 0 0; color: var(--mist-dim); font-size: 14.5px; }
 
       /* ---------- video ---------- */
+      .featured-video {
+        margin-bottom: clamp(18px, 3vw, 30px);
+        border: 1px solid rgba(200, 180, 138, 0.35);
+        background: linear-gradient(160deg, var(--ink-3), var(--ink-2) 60%);
+        padding: clamp(20px, 3.5vw, 34px);
+      }
+      .featured-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        flex-wrap: wrap; gap: 8px 24px; margin-bottom: 20px;
+      }
+      .featured-head .label {
+        font-size: 11px; letter-spacing: 0.4em; color: var(--accent);
+        text-transform: uppercase;
+      }
+      .featured-title {
+        margin: 0; font-family: var(--serif-cn); font-weight: 600;
+        font-size: clamp(22px, 3.4vw, 32px); letter-spacing: 0.18em; line-height: 1.35;
+      }
+      .featured-frame {
+        position: relative; aspect-ratio: 16 / 9; background: #000;
+        border: 1px solid var(--line-soft); overflow: hidden;
+      }
+      .featured-frame iframe {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        border: 0; display: block;
+      }
+      .featured-foot {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 10px 24px; margin-top: 16px;
+        font-size: 13px; letter-spacing: 0.14em; color: var(--mist-faint);
+      }
+      .featured-foot a {
+        color: var(--mist-dim); text-decoration: none;
+        border-bottom: 1px solid rgba(200, 180, 138, 0.45);
+        padding-bottom: 2px; transition: color 0.25s ease, border-color 0.25s ease;
+      }
+      .featured-foot a:hover, .featured-foot a:focus-visible {
+        color: var(--mist); border-color: var(--accent);
+      }
+      .featured-foot a .arrow { color: var(--accent); }
+      body.lang-en .featured-title {
+        font-family: var(--display); font-weight: 400; letter-spacing: 0.06em;
+      }
+      body.lang-en .featured-foot { letter-spacing: 0.06em; }
       .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 30px); }
       @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
       .channel {
@@ -758,6 +802,29 @@
           <span class="en" data-i18n="videoEn">Watch</span>
         </div>
 
+        <div class="featured-video reveal">
+          <div class="featured-head">
+            <h3 class="featured-title" data-i18n="featuredTitle">鬼跳刀杀 · DJ卡点</h3>
+            <span class="label" data-i18n="featuredLabel">精选连杀</span>
+          </div>
+          <div class="featured-frame">
+            <iframe
+              src="https://player.bilibili.com/player.html?bvid=BV1YLeQ6XEag&amp;page=1&amp;autoplay=0"
+              title="鬼跳刀杀_DJ卡点- CF幽灵模式"
+              scrolling="no"
+              frameborder="no"
+              framespacing="0"
+              allowfullscreen="true"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <div class="featured-foot">
+            <span data-i18n="featuredMeta">CF 幽灵模式 · Bilibili</span>
+            <a data-i18n="featuredLink" href="https://www.bilibili.com/video/BV1YLeQ6XEag/" target="_blank" rel="noopener noreferrer">在 B 站打开原视频 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
         <div class="video-grid">
           <div class="channel reveal" data-mark="抖">
             <div>
@@ -994,6 +1061,10 @@
           c3p: 'No kill-chasing, no stat-padding. Stay calm in the clutch and listen to callouts. Win quietly. Lose with class.',
           videoH2: 'Watch',
           videoEn: '视频',
+          featuredTitle: 'Bunny-Hop Knife Kills · DJ Beat',
+          featuredLabel: 'Featured Highlight',
+          featuredMeta: 'CrossFire Ghost Mode · Bilibili',
+          featuredLink: 'Open original on Bilibili <span class="arrow" aria-hidden="true">↗</span>',
           douyinName: 'Douyin',
           douyinEn: '抖音 · Main Channel',
           douyinP: 'Our main channel. Bunny-hop highlights, clutch rounds, and squad match footage — everything lands here first.',
